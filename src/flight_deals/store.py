@@ -1,7 +1,7 @@
 """SQLite price history and alert log.
 
 A path ending in `.sql` is kept as a text dump instead of a database file: loaded into
-memory on open, written back on close. CI stores that dump in git, where row-ordered
+memory on open, written back on close. The dump suits git, where row-ordered
 text diffs stay small and a binary database file would not.
 """
 
