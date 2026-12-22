@@ -7,7 +7,8 @@ Personal tool: alert on unusually cheap round-trip economy fares (≤ 1 stop) fr
 - `uv sync` — install
 - `uv run pytest -q` — unit tests (alert rules in `src/flight_deals/deal.py`)
 - `uv run ruff check .` — lint
-- `scripts/check.sh` — everything CI runs (needs gitleaks, osv-scanner on PATH); `scripts/install-hooks.sh` installs it as the pre-push hook, the only local gate since work goes straight to `main`
+- `scripts/check.sh` — everything CI runs (needs gitleaks, osv-scanner on PATH); `scripts/install-hooks.sh` installs it as the pre-push hook, the only local gate since daily work is pushed straight to `dev`
+- Branch model: daily work goes to `dev`; `main` changes only through a `dev` → `main` PR merged with a merge commit once `gate (ci)` is green. The scheduled scrape checks out `main`, so merging to `main` releases it.
 - `uv run flight-deals check-destinations` — every IATA code resolves in fli
 - `uv run flight-deals run --dry-run --limit 3 --db /tmp/p.db` — live fetch, print alerts instead of sending
 - `flight-deals run` / `test-notify` need `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`; `FLIGHT_DEALS_DB` sets the SQLite path
