@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Alert on unusually cheap round-trip fares from TPE"
 requires-python = ">=3.12"
 dependencies = [
-    "flights==0.9.0",
+    "flights==0.11.1",
     "click",  # flights 0.9.0 imports it without declaring it
     "httpx",
 ]
